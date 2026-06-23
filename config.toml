@@ -1,0 +1,95 @@
+# Team template: permission controls only.
+#
+# Copy this into a user's Codex config, then adjust optional home-directory
+# paths below to match tools installed on that machine.
+
+approval_policy = "on-request"
+default_permissions = "repo-only"
+approvals_reviewer = "user"
+
+[permissions.repo-only]
+description = "Workspace editing with curated tool, cache, and explicit Git-operation access."
+extends = ":workspace"
+
+[permissions.repo-only.filesystem]
+glob_scan_max_depth = 4
+
+# macOS base system and developer toolchains: not personal content.
+"/bin" = "read"
+"/sbin" = "read"
+"/usr/bin" = "read"
+"/usr/sbin" = "read"
+"/usr/lib" = "read"
+"/usr/share" = "read"
+"/usr/local" = "read"
+"/System/Library" = "read"
+"/Library/Developer/CommandLineTools" = "read"
+"/Library/Frameworks" = "read"
+"/Library/Ruby" = "read"
+"/Library/TeX" = "read"
+"/Library/Java" = "read"
+"/Library/Apple" = "read"
+"/Applications" = "read"
+
+# Package managers, language runtimes, and CLI installs.
+"/opt/homebrew" = "read"
+"/opt/anaconda3" = "read"
+"~/local/bin" = "read"
+"~/opt/google-cloud-sdk" = "read"
+"~/.local/bin" = "read"
+"~/.local/share/codex-python" = "write"
+"~/.local/share/uv" = "write"
+
+# Codex/agent toolkit.
+"~/.agents" = "write"
+"~/.agents/.env" = "deny"
+"~/.agents/.envrc" = "deny"
+"~/.codex/config.toml" = "read"
+"~/.codex/rules" = "read"
+"~/.codex/skills" = "read"
+"~/.codex/plugins/cache" = "read"
+"~/.codex/.tmp/bundled-marketplaces" = "read"
+"~/.codex/tmp" = "read"
+"~/.codex/computer-use" = "read"
+"~/.cache/codex-runtimes" = "read"
+
+# Project/plugin development support.
+"~/plugins" = "write"
+"~/repos/codex/skills-reference" = "read"
+
+# Caches/state used by normal tools.
+"~/.cache/codex-uv-cache" = "write"
+"~/.cache/qmd" = "write"
+"~/.cache/pip" = "write"
+"~/.cache/matplotlib" = "write"
+"~/.npm" = "write"
+
+# QMD and curated filesystem-MCP config.
+"~/.config/qmd" = "write"
+"~/.config/mcp/allowed-filesystem-paths.txt" = "read"
+
+# Editor and analyst tool configuration.
+"~/.vscode" = "read"
+"~/Library/Application Support/Code/User" = "write"
+"~/Library/Application Support/Positron/User" = "write"
+"~/.config/obsidian-project-template" = "read"
+"~/.config/rstudio" = "write"
+"~/Library/R" = "write"
+"~/.config/git" = "read"
+"~/.gitconfig" = "read"
+
+# SSH metadata needed for Git-over-SSH host verification.
+"~/.ssh/config" = "read"
+"~/.ssh/known_hosts" = "read"
+"~/.ssh/known_hosts.old" = "read"
+
+[permissions.repo-only.filesystem.":workspace_roots"]
+# Allow Git add/commit/tag/branch metadata writes while keeping common secrets denied.
+".git" = "write"
+".env" = "deny"
+".envrc" = "deny"
+".codex/config.toml" = "read"
+"data/" = "deny"
+
+[permissions.repo-only.network]
+enabled = true

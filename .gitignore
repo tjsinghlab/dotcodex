@@ -1,0 +1,31 @@
+# Sensitive local files
+.env
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Genetic, clinical, or participant-level data must not live in this repo.
+data/
+*.bam
+*.bai
+*.cram
+*.crai
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.vcf
+*.vcf.gz
+*.bcf
+*.plink
+*.bed
+*.bim
+*.fam
+
+# Local tool state
+.DS_Store
+.codex/tmp/
+.pytest_cache/
+__pycache__/
