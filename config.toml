@@ -53,26 +53,16 @@ glob_scan_max_depth = 4
 "~/.codex/computer-use" = "read"
 "~/.cache/codex-runtimes" = "read"
 
-# Project/plugin development support.
-"~/plugins" = "write"
-"~/repos/codex/skills-reference" = "read"
-
 # Caches/state used by normal tools.
 "~/.cache/codex-uv-cache" = "write"
-"~/.cache/qmd" = "write"
 "~/.cache/pip" = "write"
 "~/.cache/matplotlib" = "write"
 "~/.npm" = "write"
-
-# QMD and curated filesystem-MCP config.
-"~/.config/qmd" = "write"
-"~/.config/mcp/allowed-filesystem-paths.txt" = "read"
 
 # Editor and analyst tool configuration.
 "~/.vscode" = "read"
 "~/Library/Application Support/Code/User" = "write"
 "~/Library/Application Support/Positron/User" = "write"
-"~/.config/obsidian-project-template" = "read"
 "~/.config/rstudio" = "write"
 "~/Library/R" = "write"
 "~/.config/git" = "read"
